@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cashflow Capital</title>
+<style>body{font-family:system-ui,sans-serif;margin:40px;color:#333}.boot{color:#888}</style>
+</head>
+<body>
+<p class="boot">Loading Cashflow Capital markets terminal…</p>
+<script>
+(async function () {
+  var base = "https://raw.githubusercontent.com/3kingsoosai-lang/cashflowcapital-bloomberg/main/parts/";
+  var n = 9;
+  var html = "";
+  for (var i = 0; i < n; i++) {
+    var res = await fetch(base + "s" + i + ".part");
+    if (!res.ok) throw new Error("Failed to load part " + i + " (" + res.status + ")");
+    html += await res.text();
+  }
+  document.open();
+  document.write(html);
+  document.close();
+})().catch(function (e) {
+  document.body.innerHTML = "<p>Failed to load site: " + e.message + "</p><p><a href='https://github.com/3kingsoosai-lang/cashflowcapital-bloomberg'>View on GitHub</a></p>";
+});
+</script>
+</body>
+</html>
